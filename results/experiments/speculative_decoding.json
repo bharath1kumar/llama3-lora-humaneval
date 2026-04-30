@@ -1,0 +1,66 @@
+{
+  "draft_model": "meta-llama/Llama-3.2-1B-Instruct",
+  "target_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "gamma": 5,
+  "max_new_tokens": 128,
+  "peak_target_only_gb": 6.43,
+  "peak_both_models_gb": 8.9,
+  "draft_available": true,
+  "prompt_results": [
+    {
+      "prompt": "def fibonacci(n):\n    \"\"\"Return nth Fibonacci number.\"\"\"\n",
+      "ar_latency_s": 3.147,
+      "ar_tps": 40.7,
+      "sd_latency_s": 3.055,
+      "sd_tps": 41.9,
+      "speedup": 1.03,
+      "est_accept_rate": 1.036,
+      "sd_status": "ok"
+    },
+    {
+      "prompt": "def is_palindrome(s: str) -> bool:\n    \"\"\"Check if string is",
+      "ar_latency_s": 3.173,
+      "ar_tps": 40.3,
+      "sd_latency_s": 2.731,
+      "sd_tps": 46.9,
+      "speedup": 1.162,
+      "est_accept_rate": 1.194,
+      "sd_status": "ok"
+    },
+    {
+      "prompt": "def merge_sorted_lists(a, b):\n    \"\"\"Merge two sorted lists.",
+      "ar_latency_s": 3.151,
+      "ar_tps": 40.6,
+      "sd_latency_s": 3.122,
+      "sd_tps": 41.0,
+      "speedup": 1.009,
+      "est_accept_rate": 1.011,
+      "sd_status": "ok"
+    },
+    {
+      "prompt": "def binary_search(arr, target):\n    \"\"\"Binary search returni",
+      "ar_latency_s": 3.141,
+      "ar_tps": 40.7,
+      "sd_latency_s": 2.561,
+      "sd_tps": 50.0,
+      "speedup": 1.227,
+      "est_accept_rate": 1.272,
+      "sd_status": "ok"
+    },
+    {
+      "prompt": "def flatten(nested):\n    \"\"\"Flatten a nested list.\"\"\"\n",
+      "ar_latency_s": 2.699,
+      "ar_tps": 40.7,
+      "sd_latency_s": 1.9,
+      "sd_tps": 57.9,
+      "speedup": 1.421,
+      "est_accept_rate": 1.505,
+      "sd_status": "ok"
+    }
+  ],
+  "avg_ar_tps": 40.6,
+  "avg_sd_tps": 47.5,
+  "avg_speedup": 1.17,
+  "avg_accept_rate": 1.204,
+  "note": "Standard speculative decoding using transformers assistant_model API. SSD (Kumar et al. 2026) would improve further by running draft in parallel with verification via Saguaro cache."
+}

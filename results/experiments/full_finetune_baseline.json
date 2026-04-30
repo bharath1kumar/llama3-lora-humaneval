@@ -1,0 +1,10 @@
+{
+  "method": "full_finetune",
+  "trainable_pct": 100.0,
+  "oom": false,
+  "gpu": 0,
+  "trainable_params": 3212749824,
+  "total_params": 3212749824,
+  "peak_memory_gb": 32.2,
+  "time_per_step_s": 0.25
+}

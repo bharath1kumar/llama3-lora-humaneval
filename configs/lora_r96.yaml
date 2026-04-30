@@ -1,0 +1,33 @@
+# LoRA r=96 — best HumanEval pass@1 we observed (0.4939 on full 164-problem set).
+# Reproduces results/humaneval_runs/final-20260428T125025Z-g3-0017.
+
+method: lora
+rank: 96
+lora_alpha: 96
+lora_dropout: 0.05
+target_modules: q_proj,k_proj,v_proj,o_proj
+
+epochs: 1.0
+max_steps: 500
+max_train_seconds: 3600.0
+dataset_size: 20000
+
+batch_size: 2
+grad_accum: 8
+lr: 5e-5
+scheduler: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+max_length: 1024
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+
+eval_subset: 164
+eval_timeout: 10.0
+max_new_tokens: 192
+prompt_style: continuation
+
+seed: 651978
+save_model: true

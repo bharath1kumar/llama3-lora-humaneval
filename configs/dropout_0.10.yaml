@@ -1,0 +1,30 @@
+# LoRA dropout 0.10 — heavier regularisation.
+#
+# Reproduces results/humaneval_runs/proxy-20260428T082639Z-g2-0003.
+
+method: lora
+rank: 128
+lora_alpha: 256
+lora_dropout: 0.1
+target_modules: q_proj,k_proj,v_proj,o_proj
+epochs: 1.0
+max_steps: 150
+max_train_seconds: 1200.0
+dataset_size: 6144
+batch_size: 2
+grad_accum: 8
+lr: 5e-05
+scheduler: cosine
+warmup_ratio: 0.05
+weight_decay: 0.0
+max_length: 1024
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+eval_subset: 16
+eval_timeout: 10.0
+max_new_tokens: 192
+prompt_style: instruct
+seed: 719648
+save_model: false

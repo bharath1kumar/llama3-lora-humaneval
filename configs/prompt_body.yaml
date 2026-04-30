@@ -1,0 +1,31 @@
+# Body-only prompt ("Complete the function. Return ONLY the body.").
+# Worst of the three formats; kept here so the regression is reproducible.
+#
+# Reproduces results/humaneval_runs/sweep-20260428T071421Z-g2-002.
+
+method: lora
+rank: 96
+lora_alpha: 384
+lora_dropout: 0.05
+target_modules: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+epochs: 1.0
+max_steps: 40
+max_train_seconds: 420.0
+dataset_size: 2048
+batch_size: 4
+grad_accum: 4
+lr: 8e-05
+scheduler: constant_with_warmup
+warmup_ratio: 0.05
+weight_decay: 0.0
+max_length: 1024
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+eval_subset: 4
+eval_timeout: 4.0
+max_new_tokens: 128
+prompt_style: body
+seed: 780021
+save_model: false

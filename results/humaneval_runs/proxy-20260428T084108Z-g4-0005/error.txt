@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "train.py", line 507, in main
+    train_output = trainer.train(resume_from_checkpoint=resume_path)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/trainer.py", line 2480, in _inner_training_loop
+    model, self.optimizer = self.accelerator.prepare(self.model, self.optimizer)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/accelerate/accelerator.py", line 1556, in prepare
+    result = tuple(
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/accelerate/accelerator.py", line 1557, in <genexpr>
+    self._prepare_one(obj, first_pass=True, device_placement=d) for obj, d in zip(args, device_placement)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/accelerate/accelerator.py", line 1402, in _prepare_one
+    return self.prepare_model(obj, device_placement=device_placement)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/accelerate/accelerator.py", line 1864, in prepare_model
+    model = model.to(self.device)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 4 more times]
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 16.62 MiB is free. Process 1111112 has 29.72 GiB memory in use. Including non-PyTorch memory, this process has 1.58 GiB memory in use. Of the allocated memory 1.07 GiB is allocated by PyTorch, and 17.99 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

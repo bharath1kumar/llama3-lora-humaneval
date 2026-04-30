@@ -1,0 +1,23 @@
+[
+  {
+    "compile_mode": "none",
+    "first_step_time_s": 0.967,
+    "steady_state_step_time_s": 0.283,
+    "peak_memory_gb": 20.39,
+    "status": "ok"
+  },
+  {
+    "compile_mode": "default",
+    "first_step_time_s": 80.474,
+    "steady_state_step_time_s": 0.246,
+    "peak_memory_gb": 16.85,
+    "status": "ok"
+  },
+  {
+    "compile_mode": "reduce-overhead",
+    "first_step_time_s": 76.236,
+    "steady_state_step_time_s": 0.246,
+    "peak_memory_gb": 17.57,
+    "status": "ok"
+  }
+]

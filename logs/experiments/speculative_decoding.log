@@ -1,0 +1,50 @@
+Loading tokenizer...
+Loading target model (3B)...
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:14<00:14, 14.96s/it]Fetching 2 files: 100%|██████████| 2/2 [00:14<00:00,  7.48s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.56s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+  Target loaded: 6.43GB peak
+Loading draft model (1B)...
+  Both loaded: 8.90GB peak
+
+  Prompt 1/5: def fibonacci(n):
+    """Return nth Fibo...
+The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+    AR: 3.147s | 40.7 tok/s
+    SD: 3.055s | 41.9 tok/s | speedup=1.03x | est_accept≈1.04
+
+  Prompt 2/5: def is_palindrome(s: str) -> bool:
+    "...
+    AR: 3.173s | 40.3 tok/s
+    SD: 2.731s | 46.9 tok/s | speedup=1.16x | est_accept≈1.19
+
+  Prompt 3/5: def merge_sorted_lists(a, b):
+    """Mer...
+    AR: 3.151s | 40.6 tok/s
+    SD: 3.122s | 41.0 tok/s | speedup=1.01x | est_accept≈1.01
+
+  Prompt 4/5: def binary_search(arr, target):
+    """B...
+    AR: 3.141s | 40.7 tok/s
+    SD: 2.561s | 50.0 tok/s | speedup=1.23x | est_accept≈1.27
+
+  Prompt 5/5: def flatten(nested):
+    """Flatten a ne...
+    AR: 2.699s | 40.7 tok/s
+    SD: 1.900s | 57.9 tok/s | speedup=1.42x | est_accept≈1.51
+
+Saved: results/proposal/task8_speculative_decoding.json
+{
+  "draft_model": "meta-llama/Llama-3.2-1B-Instruct",
+  "target_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "gamma": 5,
+  "max_new_tokens": 128,
+  "peak_target_only_gb": 6.43,
+  "peak_both_models_gb": 8.9,
+  "draft_available": true,
+  "avg_ar_tps": 40.6,
+  "avg_sd_tps": 47.5,
+  "avg_speedup": 1.17,
+  "avg_accept_rate": 1.204,
+  "note": "Standard speculative decoding using transformers assistant_model API. SSD (Kumar et al. 2026) would improve further by running draft in parallel with verification via Saguaro cache."
+}

@@ -1,0 +1,33 @@
+# 1-minute smoke test — confirms the train/eval loop runs end-to-end.
+# Tiny dataset, single optimizer step, single HumanEval problem.
+
+method: qlora
+rank: 64
+lora_alpha: null
+lora_dropout: 0.05
+target_modules: q_proj,k_proj,v_proj,o_proj
+
+epochs: 1.0
+max_steps: 1
+max_train_seconds: 120.0
+dataset_size: 8
+
+batch_size: 1
+grad_accum: 1
+lr: 2e-4
+scheduler: cosine
+warmup_ratio: 0.05
+weight_decay: 0.0
+max_length: 512
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+
+eval_subset: 1
+eval_timeout: 6.0
+max_new_tokens: 384
+prompt_style: body
+
+seed: 42
+save_model: false

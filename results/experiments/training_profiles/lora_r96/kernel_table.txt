@@ -1,0 +1,21 @@
+Top 20 kernels by CUDA time — lora_r96
+   13.7%   5054.43ms  aten::mm
+    9.1%   3354.19ms  train_step
+    8.6%   3178.11ms  ProfilerStep*
+    8.6%   3178.11ms  train_step
+    7.0%   2582.46ms  autograd::engine::evaluate_function: MmBackward0
+    7.0%   2582.46ms  MmBackward0
+    6.7%   2472.01ms  aten::matmul
+    6.7%   2471.97ms  aten::linear
+    4.6%   1680.42ms  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3
+    2.7%    989.44ms  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4
+    1.8%    655.14ms  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3
+    1.6%    604.66ms  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x64_32x4_
+    1.2%    430.01ms  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3
+    1.1%    389.91ms  aten::mul
+    0.8%    299.09ms  aten::copy_
+    0.7%    245.92ms  aten::to
+    0.7%    245.92ms  aten::_to_copy
+    0.7%    243.71ms  autograd::engine::evaluate_function: MulBackward0
+    0.6%    218.05ms  MulBackward0
+    0.6%    207.18ms  autograd::engine::evaluate_function: ScaledDotProductFlashAttentionBackward0

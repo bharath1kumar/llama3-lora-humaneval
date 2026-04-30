@@ -1,0 +1,23 @@
+[
+  {
+    "attention": "eager",
+    "step_time_s": 2.62,
+    "peak_memory_gb": 26.53,
+    "train_time_minutes": 2.18,
+    "status": "ok"
+  },
+  {
+    "attention": "sdpa",
+    "step_time_s": 2.272,
+    "peak_memory_gb": 18.61,
+    "train_time_minutes": 1.89,
+    "status": "ok"
+  },
+  {
+    "attention": "flash_attention_2",
+    "step_time_s": 1.964,
+    "peak_memory_gb": 17.53,
+    "train_time_minutes": 1.64,
+    "status": "ok"
+  }
+]

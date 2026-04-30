@@ -1,0 +1,30 @@
+# Learning-rate ablation — lr=3e-5 (low end of the sweep).
+#
+# Reproduces results/humaneval_runs/targeted-20260428T183451Z-g4-0003.
+
+method: lora
+rank: 96
+lora_alpha: 96
+lora_dropout: 0.05
+target_modules: q_proj,k_proj,v_proj,o_proj
+epochs: 1.0
+max_steps: 500
+max_train_seconds: 3600.0
+dataset_size: 20000
+batch_size: 2
+grad_accum: 8
+lr: 3e-05
+scheduler: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+max_length: 1024
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+eval_subset: 164
+eval_timeout: 10.0
+max_new_tokens: 192
+prompt_style: continuation
+seed: 277046
+save_model: true

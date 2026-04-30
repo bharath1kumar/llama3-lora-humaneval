@@ -1,0 +1,94 @@
+Generating train split:   0%|          | 0/75197 [00:00<?, ? examples/s]Generating train split:  10%|█         | 7848/75197 [00:00<00:01, 48306.68 examples/s]Generating train split:  21%|██        | 15610/75197 [00:00<00:01, 44310.58 examples/s]Generating train split:  31%|███       | 23354/75197 [00:00<00:01, 46059.16 examples/s]Generating train split:  41%|████▏     | 31128/75197 [00:00<00:00, 47274.69 examples/s]Generating train split:  52%|█████▏    | 38869/75197 [00:00<00:00, 47917.35 examples/s]Generating train split:  62%|██████▏   | 46620/75197 [00:00<00:00, 53771.56 examples/s]Generating train split:  72%|███████▏  | 54398/75197 [00:01<00:00, 51944.76 examples/s]Generating train split:  83%|████████▎ | 62137/75197 [00:01<00:00, 51506.98 examples/s]Generating train split:  93%|█████████▎| 69901/75197 [00:01<00:00, 52626.88 examples/s]Generating train split: 100%|██████████| 75197/75197 [00:01<00:00, 50287.48 examples/s]
+Map:   0%|          | 0/2000 [00:00<?, ? examples/s]Map:   8%|▊         | 150/2000 [00:00<00:01, 1476.26 examples/s]Map:  15%|█▌        | 309/2000 [00:00<00:01, 1537.51 examples/s]Map:  24%|██▎       | 472/2000 [00:00<00:00, 1576.07 examples/s]Map:  35%|███▌      | 706/2000 [00:00<00:00, 1563.97 examples/s]Map:  47%|████▋     | 942/2000 [00:00<00:00, 1564.31 examples/s]Map:  58%|█████▊    | 1168/2000 [00:01<00:01, 601.71 examples/s]Map:  67%|██████▋   | 1331/2000 [00:01<00:00, 725.07 examples/s]Map:  75%|███████▍  | 1493/2000 [00:01<00:00, 855.62 examples/s]Map:  83%|████████▎ | 1651/2000 [00:01<00:00, 979.44 examples/s]Map:  91%|█████████ | 1814/2000 [00:01<00:00, 1106.17 examples/s]Map:  98%|█████████▊| 1965/2000 [00:01<00:00, 1192.62 examples/s]Map: 100%|██████████| 2000/2000 [00:02<00:00, 955.06 examples/s] 
+Loading model...
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:10<00:10, 10.15s/it]Fetching 2 files: 100%|██████████| 2/2 [00:10<00:00,  5.07s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.18it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.03it/s]
+
+=== nw=0 pm=False pf=None ===
+  step 0: total=0.848s io=0.001s (0.2%)
+  step 5: total=0.245s io=0.001s (0.3%)
+  step 10: total=0.246s io=0.001s (0.3%)
+  step 15: total=0.246s io=0.001s (0.3%)
+  Result: {'num_workers': 0, 'pin_memory': False, 'prefetch_factor': None, 'avg_step_time_s': 0.246, 'io_pct': 0.3}
+
+=== nw=2 pm=True pf=None ===
+  step 0: total=0.270s io=0.022s (8.3%)
+  step 5: total=0.246s io=0.000s (0.1%)
+  step 10: total=0.246s io=0.000s (0.1%)
+  step 15: total=0.247s io=0.000s (0.1%)
+  Result: {'num_workers': 2, 'pin_memory': True, 'prefetch_factor': None, 'avg_step_time_s': 0.246, 'io_pct': 0.1}
+
+=== nw=4 pm=True pf=None ===
+  step 0: total=0.246s io=0.001s (0.4%)
+  step 5: total=0.247s io=0.000s (0.1%)
+  step 10: total=0.248s io=0.000s (0.1%)
+  step 15: total=0.247s io=0.000s (0.1%)
+  Result: {'num_workers': 4, 'pin_memory': True, 'prefetch_factor': None, 'avg_step_time_s': 0.247, 'io_pct': 0.1}
+
+=== nw=4 pm=True pf=4 ===
+  step 0: total=0.245s io=0.001s (0.4%)
+  step 5: total=0.248s io=0.000s (0.1%)
+  step 10: total=0.248s io=0.000s (0.1%)
+  step 15: total=0.248s io=0.000s (0.1%)
+  Result: {'num_workers': 4, 'pin_memory': True, 'prefetch_factor': 4, 'avg_step_time_s': 0.248, 'io_pct': 0.1}
+
+=== nw=8 pm=True pf=None ===
+  step 0: total=0.258s io=0.002s (0.6%)
+  step 5: total=0.248s io=0.000s (0.1%)
+  step 10: total=0.248s io=0.000s (0.1%)
+  step 15: total=0.248s io=0.000s (0.1%)
+  Result: {'num_workers': 8, 'pin_memory': True, 'prefetch_factor': None, 'avg_step_time_s': 0.248, 'io_pct': 0.1}
+
+=== nw=8 pm=True pf=8 ===
+  step 0: total=0.270s io=0.001s (0.4%)
+  step 5: total=0.248s io=0.000s (0.0%)
+  step 10: total=0.248s io=0.000s (0.1%)
+  step 15: total=0.249s io=0.000s (0.0%)
+  Result: {'num_workers': 8, 'pin_memory': True, 'prefetch_factor': 8, 'avg_step_time_s': 0.248, 'io_pct': 0.1}
+
+Saved: results/proposal/task6_dataloader.json
+[
+  {
+    "num_workers": 0,
+    "pin_memory": false,
+    "prefetch_factor": null,
+    "avg_step_time_s": 0.246,
+    "io_pct": 0.3
+  },
+  {
+    "num_workers": 2,
+    "pin_memory": true,
+    "prefetch_factor": null,
+    "avg_step_time_s": 0.246,
+    "io_pct": 0.1
+  },
+  {
+    "num_workers": 4,
+    "pin_memory": true,
+    "prefetch_factor": null,
+    "avg_step_time_s": 0.247,
+    "io_pct": 0.1
+  },
+  {
+    "num_workers": 4,
+    "pin_memory": true,
+    "prefetch_factor": 4,
+    "avg_step_time_s": 0.248,
+    "io_pct": 0.1
+  },
+  {
+    "num_workers": 8,
+    "pin_memory": true,
+    "prefetch_factor": null,
+    "avg_step_time_s": 0.248,
+    "io_pct": 0.1
+  },
+  {
+    "num_workers": 8,
+    "pin_memory": true,
+    "prefetch_factor": 8,
+    "avg_step_time_s": 0.248,
+    "io_pct": 0.1
+  }
+]

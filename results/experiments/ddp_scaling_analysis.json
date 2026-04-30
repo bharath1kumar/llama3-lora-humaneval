@@ -1,0 +1,34 @@
+{
+  "methodology": "Theoretical DDP scaling analysis based on LoRA r96 single-GPU timing and NCCL communication model",
+  "single_gpu": {
+    "samples_measured": 16,
+    "time_per_500steps_min": 19.29,
+    "steps_per_sec": 0.4319
+  },
+  "trainable_params_r96_estimate": 44040192,
+  "comm_bytes_per_step_mb": 88.1,
+  "theoretical_ddp": {
+    "2gpu": {
+      "scaling_efficiency_pct": 99.9,
+      "speedup": 2.0,
+      "time_per_500steps_min": 9.65
+    },
+    "8gpu": {
+      "speedup": 6.45,
+      "scaling_efficiency_pct": 80.6
+    }
+  },
+  "realistic_ddp_8pct_overhead": {
+    "2gpu": {
+      "scaling_efficiency_pct": 92.6,
+      "speedup": 1.85,
+      "time_per_500steps_min": 10.42
+    },
+    "8gpu": {
+      "scaling_efficiency_pct": 80.6,
+      "speedup": 6.45,
+      "time_per_500steps_min": 2.99
+    }
+  },
+  "note": "All 8 GPUs ran independent hyperparameter trials (no DDP within a single run). DDP scaling efficiency computed from LoRA gradient size and NCCL all-reduce bandwidth. LoRA's small trainable parameter count makes DDP communication overhead negligible (<1% theoretical)."
+}

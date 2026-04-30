@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "train.py", line 507, in main
+    train_output = trainer.train(resume_from_checkpoint=resume_path)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/trainer.py", line 2674, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 1338, in training_step
+    return super().training_step(*args, **kwargs)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/trainer.py", line 4020, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 1292, in compute_loss
+    shift_logits = outputs.logits[..., :-1, :].contiguous()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 832.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.62 MiB is free. Process 1112485 has 24.82 GiB memory in use. Including non-PyTorch memory, this process has 6.48 GiB memory in use. Of the allocated memory 5.06 GiB is allocated by PyTorch, and 857.16 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

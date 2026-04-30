@@ -1,0 +1,30 @@
+# Instruction-style prompt ("Write a correct Python solution …").
+#
+# Reproduces results/humaneval_runs/proxy-20260428T180057Z-g7-0018.
+
+method: lora
+rank: 96
+lora_alpha: 96
+lora_dropout: 0.0
+target_modules: q_proj,k_proj,v_proj,o_proj
+epochs: 1.0
+max_steps: 150
+max_train_seconds: 1200.0
+dataset_size: 6144
+batch_size: 2
+grad_accum: 8
+lr: 7e-05
+scheduler: cosine
+warmup_ratio: 0.03
+weight_decay: 0.01
+max_length: 1280
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+eval_subset: 24
+eval_timeout: 10.0
+max_new_tokens: 192
+prompt_style: instruct
+seed: 386196
+save_model: false

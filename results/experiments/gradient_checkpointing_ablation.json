@@ -1,0 +1,12 @@
+[
+  {
+    "gradient_checkpointing": "off",
+    "step_time_s": 0.242,
+    "peak_memory_gb": 19.58
+  },
+  {
+    "gradient_checkpointing": "on",
+    "step_time_s": 0.392,
+    "peak_memory_gb": 14.58
+  }
+]

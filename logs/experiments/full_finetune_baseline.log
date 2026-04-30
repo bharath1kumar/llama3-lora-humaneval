@@ -1,0 +1,26 @@
+Loading model in BF16 for full FT...
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:15<00:15, 15.33s/it]Fetching 2 files: 100%|██████████| 2/2 [00:15<00:00,  7.67s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.73s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+  step 1/10 loss=1.5029 t=1.14s
+  step 2/10 loss=0.8757 t=0.21s
+  step 3/10 loss=0.6694 t=0.20s
+  step 4/10 loss=0.5671 t=0.14s
+  step 5/10 loss=0.5258 t=0.13s
+  step 6/10 loss=0.4909 t=0.13s
+  step 7/10 loss=0.4712 t=0.13s
+  step 8/10 loss=0.4473 t=0.14s
+  step 9/10 loss=0.4173 t=0.13s
+  step 10/10 loss=0.3912 t=0.13s
+Peak memory: 32.20 GB
+Saved: results/proposal/task1_full_finetune.json
+{
+  "method": "full_finetune",
+  "trainable_pct": 100.0,
+  "oom": false,
+  "gpu": 0,
+  "trainable_params": 3212749824,
+  "total_params": 3212749824,
+  "peak_memory_gb": 32.2,
+  "time_per_step_s": 0.25
+}

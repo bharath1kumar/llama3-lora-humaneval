@@ -1,0 +1,30 @@
+# Constant LR after warmup. Weakest of the three schedulers we tried.
+#
+# Reproduces results/humaneval_runs/sweep-20260428T033808Z-g6-006.
+
+method: lora
+rank: 96
+lora_alpha: 192
+lora_dropout: 0.08
+target_modules: q_proj,v_proj,o_proj
+epochs: 1.0
+max_steps: 20
+max_train_seconds: 300.0
+dataset_size: 1024
+batch_size: 1
+grad_accum: 16
+lr: 0.0002
+scheduler: constant_with_warmup
+warmup_ratio: 0.05
+weight_decay: 0.0
+max_length: 768
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+eval_subset: 4
+eval_timeout: 4.0
+max_new_tokens: 128
+prompt_style: continuation
+seed: 138423
+save_model: false

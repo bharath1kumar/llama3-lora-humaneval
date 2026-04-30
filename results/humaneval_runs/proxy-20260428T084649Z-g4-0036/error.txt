@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "train.py", line 491, in main
+    model, tokenizer = build_model_and_tokenizer(args, local_rank, world_size, is_distributed)
+  File "train.py", line 232, in build_model_and_tokenizer
+    model = AutoModelForCausalLM.from_pretrained(
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/modeling_utils.py", line 5029, in from_pretrained
+    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer, dtype, keep_in_fp32_regex)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/modeling_utils.py", line 1365, in _get_device_map
+    hf_quantizer.validate_environment(device_map=device_map)
+  File "/workspace/llama3-lora-humaneval/.venv/lib/python3.10/site-packages/transformers/quantizers/quantizer_bnb_4bit.py", line 127, in validate_environment
+    raise ValueError(
+ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. 

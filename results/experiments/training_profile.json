@@ -1,0 +1,44 @@
+{
+  "lora_r96": {
+    "peak_memory_gb": 20.34,
+    "top_5_kernels": [
+      {
+        "name": "aten::mm",
+        "cuda_time_ms": 5054.43,
+        "cuda_pct": 13.7,
+        "cpu_time_ms": 1208.15
+      },
+      {
+        "name": "train_step",
+        "cuda_time_ms": 3354.19,
+        "cuda_pct": 9.1,
+        "cpu_time_ms": 0.0
+      },
+      {
+        "name": "ProfilerStep*",
+        "cuda_time_ms": 3178.11,
+        "cuda_pct": 8.6,
+        "cpu_time_ms": 8490.16
+      },
+      {
+        "name": "train_step",
+        "cuda_time_ms": 3178.11,
+        "cuda_pct": 8.6,
+        "cpu_time_ms": 8489.02
+      },
+      {
+        "name": "autograd::engine::evaluate_function: MmBackward0",
+        "cuda_time_ms": 2582.46,
+        "cuda_pct": 7.0,
+        "cpu_time_ms": 1143.54
+      }
+    ],
+    "chrome_trace": "results/proposal/training_profiles/lora_r96/921da96bf0c9_1831711.1777409964023347848.pt.trace.json",
+    "kernel_table": "results/proposal/training_profiles/lora_r96/kernel_table.txt",
+    "status": "ok"
+  },
+  "full_finetune": {
+    "status": "oom",
+    "error": "CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 42.00 MiB is free. Including non-PyTorch memory, this process has 31.31 GiB memory in use. Of the allo"
+  }
+}

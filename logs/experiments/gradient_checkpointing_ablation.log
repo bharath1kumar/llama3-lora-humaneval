@@ -1,0 +1,34 @@
+Map:   0%|          | 0/64 [00:00<?, ? examples/s]Map: 100%|██████████| 64/64 [00:00<00:00, 694.10 examples/s]
+
+=== Gradient checkpointing=off ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:09<00:09,  9.39s/it]Fetching 2 files: 100%|██████████| 2/2 [00:09<00:00,  4.70s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.61s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.06s/it]
+  step 0: 1.057s loss=0.2568
+  step 5: 0.242s loss=0.0963
+  step 10: 0.243s loss=0.0778
+  step 15: 0.242s loss=0.0606
+  Result: {'gradient_checkpointing': 'off', 'step_time_s': 0.242, 'peak_memory_gb': 19.58}
+
+=== Gradient checkpointing=on ===
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.31it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.21it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.01it/s]
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  step 0: 0.473s loss=0.2579
+  step 5: 0.391s loss=0.0959
+  step 10: 0.391s loss=0.0777
+  step 15: 0.392s loss=0.0608
+  Result: {'gradient_checkpointing': 'on', 'step_time_s': 0.392, 'peak_memory_gb': 14.58}
+
+Saved: results/proposal/task5_gradient_checkpointing.json
+[
+  {
+    "gradient_checkpointing": "off",
+    "step_time_s": 0.242,
+    "peak_memory_gb": 19.58
+  },
+  {
+    "gradient_checkpointing": "on",
+    "step_time_s": 0.392,
+    "peak_memory_gb": 14.58
+  }
+]

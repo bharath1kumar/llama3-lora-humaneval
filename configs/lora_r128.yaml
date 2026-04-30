@@ -1,0 +1,33 @@
+# LoRA r=128 — higher-capacity adapter with longer context window (1280).
+# Reproduces results/humaneval_runs/final-20260428T160322Z-g5-0090 (pass@1 = 0.4695).
+
+method: lora
+rank: 128
+lora_alpha: 256
+lora_dropout: 0.0
+target_modules: q_proj,k_proj,v_proj,o_proj
+
+epochs: 1.0
+max_steps: 500
+max_train_seconds: 3600.0
+dataset_size: 20000
+
+batch_size: 2
+grad_accum: 8
+lr: 1e-4
+scheduler: cosine
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_length: 1280
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+
+eval_subset: 164
+eval_timeout: 10.0
+max_new_tokens: 192
+prompt_style: continuation
+
+seed: 372620
+save_model: true

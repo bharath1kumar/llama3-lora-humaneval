@@ -1,0 +1,34 @@
+# Fast iteration template — same hyperparameters as lora_r96.yaml, but fewer
+# steps and a 16-problem HumanEval subset. Use this when sweeping a single
+# hyperparameter; promote winners to lora_r96.yaml for a full evaluation.
+
+method: lora
+rank: 96
+lora_alpha: 96
+lora_dropout: 0.05
+target_modules: q_proj,k_proj,v_proj,o_proj
+
+epochs: 1.0
+max_steps: 150
+max_train_seconds: 900.0
+dataset_size: 6144
+
+batch_size: 2
+grad_accum: 8
+lr: 5e-5
+scheduler: cosine
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_length: 1024
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+packing: false
+
+eval_subset: 16
+eval_timeout: 10.0
+max_new_tokens: 192
+prompt_style: continuation
+
+seed: 42
+save_model: false

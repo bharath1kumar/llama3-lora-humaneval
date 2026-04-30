@@ -1,0 +1,60 @@
+
+=== Testing compile_mode=none ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.34it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.21it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.02it/s]
+    step 0: 0.967s
+    step 5: 0.281s
+    step 10: 0.283s
+    step 15: 0.283s
+    step 20: 0.283s
+    step 25: 0.283s
+  first=0.967s steady=0.283s peak=20.39GB
+
+=== Testing compile_mode=default ===
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.84it/s]
+  Compiling with mode=default...
+./.venv/lib/python3.10/site-packages/torch/_inductor/compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+    step 0: 80.474s
+    step 5: 0.245s
+    step 10: 0.246s
+    step 15: 0.246s
+    step 20: 0.246s
+    step 25: 0.246s
+  first=80.474s steady=0.246s peak=16.85GB
+
+=== Testing compile_mode=reduce-overhead ===
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]
+  Compiling with mode=reduce-overhead...
+    step 0: 76.236s
+    step 5: 0.243s
+    step 10: 0.247s
+    step 15: 0.246s
+    step 20: 0.246s
+    step 25: 0.246s
+  first=76.236s steady=0.246s peak=17.57GB
+
+Saved: results/proposal/task4_torch_compile.json
+[
+  {
+    "compile_mode": "none",
+    "first_step_time_s": 0.967,
+    "steady_state_step_time_s": 0.283,
+    "peak_memory_gb": 20.39,
+    "status": "ok"
+  },
+  {
+    "compile_mode": "default",
+    "first_step_time_s": 80.474,
+    "steady_state_step_time_s": 0.246,
+    "peak_memory_gb": 16.85,
+    "status": "ok"
+  },
+  {
+    "compile_mode": "reduce-overhead",
+    "first_step_time_s": 76.236,
+    "steady_state_step_time_s": 0.246,
+    "peak_memory_gb": 17.57,
+    "status": "ok"
+  }
+]
